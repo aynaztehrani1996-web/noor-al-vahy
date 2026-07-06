@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور الوحی - ترجمه و شأن نزول آیات</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Vazirmatn for general UI, Amiri for Arabic text, Reem Kufi for decorative headers -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400..700&family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Font Assignments */
+        :root {
+            --color-emerald-dark: #064e3b;
+            --color-emerald-light: #047857;
+            --color-gold: #fbbf24;
+            --color-gold-light: #fcd34d;
+            --color-parchment: #fdf6e3;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--color-emerald-dark);
+            /* Islamic Geometric Pattern Background */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23047857' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: var(--color-parchment);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .font-arabic {
+            font-family: 'Amiri', serif;
+            line-height: 2.2;
+        }
+
+        .font-kufi {
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        /* Glassmorphism containers with golden borders */
+        .glass-card {
+            background: rgba(253, 246, 227, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .golden-text {
+            background: linear-gradient(to right, #fcd34d, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Decorative header underline */
+        .decorated-heading {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        
+        .decorated-heading::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -8px;
+            left: 0;
+            background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+        }
+
+        /* Input animations */
+        .input-glow:focus {
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+            border-color: var(--color-gold);
+            outline: none;
+        }
+
+        /* Custom Scrollbar for content areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(253, 246, 227, 0.1); 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.5); 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(251, 191, 36, 0.8); 
+        }
+
+        /* Loader Animation */
+        .loader {
+            border: 4px solid rgba(253, 246, 227, 0.2);
+            border-left-color: var(--color-gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Fade in animation for results */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased p-4 md:p-8">
+
+    <main class="max-w-4xl mx-auto w-full flex-grow flex flex-col items-center">
+        
+        <!-- Header -->
+        <header class="text-center w-full mb-10 mt-6">
+            <h1 class="font-kufi text-5xl md:text-6xl font-bold golden-text mb-4">نور الوحی</h1>
+            <p class="text-lg md:text-xl text-amber-100 opacity-90 font-light">جستجوگر هوشمند ترجمه و شأن نزول آیات قرآن کریم</p>
+            <div class="h-1 w-32 mx-auto bg-gradient-to-r from-transparent via-amber-500 to-transparent mt-6 rounded-full"></div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="w-full glass-card p-6 md:p-8 mb-10 z-10 relative">
+            <label for="queryInput" class="block text-amber-200 mb-3 text-sm md:text-base">آیه مورد نظر، شماره آیه یا نام سوره را وارد کنید:</label>
+            <div class="relative flex flex-col md:flex-row gap-4">
+                <input type="text" id="queryInput" 
+                    class="w-full bg-emerald-950/60 border border-emerald-700 text-amber-50 rounded-xl px-5 py-4 text-lg input-glow transition-all duration-300 placeholder-emerald-700"
+                    placeholder="مثال: سوره بقره آیه ۲۵۵ (آیت الکرسی) یا بخشی از آیه..."
+                    onkeypress="handleKeyPress(event)">
+                
+                <button onclick="fetchVerseData()" id="searchBtn"
+                    class="bg-gradient-to-l from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-emerald-950 font-bold px-8 py-4 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 min-w-[140px] transform hover:scale-105 active:scale-95">
+                    <i class="fas fa-search"></i>
+                    <span>جستجو</span>
+                </button>
+            </div>
+            <p class="text-xs text-emerald-400 mt-3 flex items-center gap-1">
+                <i class="fas fa-info-circle"></i>
+                از هوش مصنوعی برای استخراج دقیق‌ترین شأن نزول از منابعی چون ویکی‌شیعه استفاده می‌شود.
+            </p>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden flex-col items-center justify-center py-12 w-full">
+            <div class="loader mb-4"></div>
+            <p class="text-amber-200 animate-pulse">در حال استخراج آیات و کتب تفسیری...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="hidden w-full glass-card border-red-500/50 p-6 text-center text-red-300 mb-8">
+            <i class="fas fa-exclamation-triangle text-3xl mb-3 text-red-400"></i>
+            <p id="errorText">خطایی در دریافت اطلاعات رخ داد. لطفا دوباره تلاش کنید.</p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="w-full hidden flex-col gap-6 mb-12">
+            
+            <!-- Arabic Text Card -->
+            <div class="glass-card p-6 md:p-8 animate-fade-in relative overflow-hidden" style="animation-delay: 0.1s;">
+                <!-- Decorative background elements -->
+                <div class="absolute top-0 right-0 opacity-10 pointer-events-none">
+                    <i class="fas fa-quran text-8xl -mt-4 -mr-4"></i>
+                </div>
+                
+                <h2 class="font-kufi text-2xl text-amber-400 decorated-heading">
+                    <i class="fas fa-book-open ml-2 text-sm"></i>آیه شریفه
+                </h2>
+                <div class="mt-6 text-center">
+                    <p id="arabicText" class="font-arabic text-3xl md:text-4xl lg:text-5xl text-amber-50 leading-relaxed text-shadow-sm">
+                        <!-- Arabic text will be injected here -->
+                    </p>
+                </div>
+            </div>
+
+            <!-- Translation Card -->
+            <div class="glass-card p-6 md:p-8 animate-fade-in border-emerald-600/30" style="animation-delay: 0.2s; background: rgba(4, 120, 87, 0.2);">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="font-kufi text-2xl text-amber-400 decorated-heading mb-0">
+                        <i class="fas fa-pen-fancy ml-2 text-sm"></i>ترجمه آیه
+                    </h2>
+                    <button onclick="copyToClipboard('translationText')" class="text-emerald-300 hover:text-amber-400 transition-colors" title="کپی ترجمه">
+                        <i class="far fa-copy text-xl"></i>
+                    </button>
+                </div>
+                <p id="translationText" class="text-lg md:text-xl text-emerald-50 leading-loose text-justify font-light">
+                    <!-- Translation will be injected here -->
+                </p>
+            </div>
+
+            <!-- Shan-e Nuzul (Context) Card -->
+            <div class="glass-card p-6 md:p-8 animate-fade-in border-amber-600/30" style="animation-delay: 0.3s;">
+                <h2 class="font-kufi text-2xl text-amber-400 decorated-heading">
+                    <i class="fas fa-history ml-2 text-sm"></i>شأن نزول و تفسیر مختصر
+                </h2>
+                <div class="mt-4 p-4 rounded-lg bg-emerald-900/40 custom-scrollbar max-h-[400px] overflow-y-auto">
+                    <p id="shaneNuzulText" class="text-base md:text-lg text-amber-50/90 leading-loose text-justify">
+                        <!-- Context will be injected here -->
+                    </p>
+                </div>
+                <div class="mt-4 flex items-center justify-end gap-2 text-xs text-amber-500/70">
+                    <i class="fas fa-robot"></i>
+                    <span>تهیه شده توسط هوش مصنوعی با استناد به منابع اسلامی</span>
+                </div>
+            </div>
+            
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-6 text-emerald-600 text-sm mt-auto">
+        <p>طراحی شده با عشق و احترام برای مطالعه و تدبر در قرآن</p>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-amber-500 text-emerald-950 px-6 py-3 rounded-full shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none z-50 font-bold">
+        کپی شد!
+    </div>
+
+    <script>
+        // API Configuration
+        const API_KEY = ""; // Intentionally left blank for standard Canvas environment
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`;
+
+        // DOM Elements
+        const queryInput = document.getElementById('queryInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const loadingState = document.getElementById('loadingState');
+        const errorState = document.getElementById('errorState');
+        const errorText = document.getElementById('errorText');
+        const resultsSection = document.getElementById('resultsSection');
+        const arabicText = document.getElementById('arabicText');
+        const translationText = document.getElementById('translationText');
+        const shaneNuzulText = document.getElementById('shaneNuzulText');
+        const toast = document.getElementById('toast');
+
+        // Handle enter key press in input
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                fetchVerseData();
+            }
+        }
+
+        // Show Notification Toast
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        // Copy content to clipboard
+        function copyToClipboard(elementId) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            try {
+                // Using fallback for iframes where navigator.clipboard might be restricted
+                const tempTextArea = document.createElement("textarea");
+                tempTextArea.value = textToCopy;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempTextArea);
+                showToast('متن با موفقیت کپی شد!');
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+                showToast('خطا در کپی کردن متن');
+            }
+        }
+
+        // Main function to fetch data from Gemini API
+        async function fetchVerseData() {
+            const query = queryInput.value.trim();
+            if (!query) {
+                showError('لطفا نام سوره و شماره آیه، یا بخشی از متن آیه را وارد کنید.');
+                return;
+            }
+
+            // Update UI State for Loading
+            hideError();
+            resultsSection.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            loadingState.classList.add('flex');
+            searchBtn.disabled = true;
+            searchBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            try {
+                const systemPrompt = `شما یک محقق برجسته علوم قرآنی هستید. 
+                وظیفه شما این است که ورودی کاربر که به یک آیه قرآن اشاره دارد را تحلیل کنید.
+                سپس متن دقیق عربی آیه، ترجمه روان فارسی (ترجیحا الهی قمشه‌ای، مکارم شیرازی یا فولادوند) و شأن نزول/تفسیر مختصر آن را با استفاده از منابع معتبری چون ویکی‌شیعه، تفسیر نمونه یا المیزان استخراج کنید.
+                لحن شأن نزول باید روایی، جذاب و دقیق باشد.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: `اطلاعات آیه زیر را استخراج کن: ${query}` }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    // Ensure the model uses its search capabilities if it needs external knowledge
+                    tools: [{ "google_search": {} }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                "arabic": { 
+                                    type: "STRING", 
+                                    description: "متن دقیق عربی آیه با اعراب گذاری کامل. ابتدا و انتهای آن سمبل های تزئینی مانند ﴿ ﴾ قرار دهید." 
+                                },
+                                "translation": { 
+                                    type: "STRING", 
+                                    description: "ترجمه روان فارسی آیه." 
+                                },
+                                "shaneNuzul": { 
+                                    type: "STRING", 
+                                    description: "شأن نزول یا دلیل نزول آیه به زبان فارسی و با جزئیات کامل و ذکر نام منبع یا افراد مرتبط در تاریخ اسلام. حداقل یک یا دو پاراگراف کامل باشد." 
+                                }
+                            },
+                            required: ["arabic", "translation", "shaneNuzul"]
+                        }
+                    }
+                };
+
+                const response = await fetchWithRetry(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                // Parse the response
+                if (result.candidates && result.candidates.length > 0 && 
+                    result.candidates[0].content && result.candidates[0].content.parts.length > 0) {
+                    
+                    const jsonString = result.candidates[0].content.parts[0].text;
+                    const parsedData = JSON.parse(jsonString);
+
+                    // Update UI with data
+                    displayResults(parsedData);
+                } else {
+                    throw new Error('ساختار پاسخ از سرور نامعتبر بود.');
+                }
+
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                showError('متاسفانه در یافتن اطلاعات این آیه مشکلی پیش آمد. لطفا ورودی خود را تغییر دهید یا دقایقی دیگر تلاش کنید.');
+            } finally {
+                // Reset UI State
+                loadingState.classList.add('hidden');
+                loadingState.classList.remove('flex');
+                searchBtn.disabled = false;
+                searchBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Helper for displaying results
+        function displayResults(data) {
+            // Apply formatting for Arabic to make it look traditional
+            arabicText.innerHTML = data.arabic;
+            
+            // Apply text
+            translationText.innerText = data.translation;
+            
+            // Format Shane Nuzul (handle basic newlines if generated)
+            let formattedContext = data.shaneNuzul.replace(/\n/g, '<br><br>');
+            shaneNuzulText.innerHTML = formattedContext;
+
+            // Remove previous animation classes to trigger them again
+            const cards = resultsSection.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.classList.remove('animate-fade-in');
+                // Trigger reflow
+                void card.offsetWidth;
+                card.classList.add('animate-fade-in');
+            });
+
+            // Show results
+            resultsSection.classList.remove('hidden');
+            resultsSection.classList.add('flex');
+        }
+
+        // Error Handlers
+        function showError(message) {
+            errorText.innerText = message;
+            errorState.classList.remove('hidden');
+            resultsSection.classList.add('hidden');
+        }
+
+        function hideError() {
+            errorState.classList.add('hidden');
+        }
+
+        // Fetch with exponential backoff to handle rate limits (HTTP 429)
+        async function fetchWithRetry(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429) {
+                        // Rate limited, wait and retry
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // Exponential backoff
+                        continue;
+                    }
+                    return response;
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+            throw new Error('تعداد تلاش‌های مجاز برای اتصال به سرور به پایان رسید.');
+        }
+
+    </script>
+</body>
+</html>
